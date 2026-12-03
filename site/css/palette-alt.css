@@ -1,0 +1,44 @@
+/* Palette preview overrides. Each preview page sets --paper, --paper-2, --ink,
+   --ink-soft and --accent in a :root block, then loads this file after style.css. */
+
+.btn { background: var(--accent); color: var(--ink); }
+.btn:hover { background: color-mix(in srgb, var(--accent) 88%, #000); }
+.btn-small, .btn-outline:hover { background: var(--ink); color: var(--paper); }
+.btn-small:hover { background: color-mix(in srgb, var(--ink) 85%, #000); }
+.btn-outline { background: transparent; color: var(--ink); }
+
+/* Accent as a marker stroke behind the word, so it stays legible on light backgrounds */
+h1 em {
+  color: var(--ink);
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 70%, transparent) 62%, color-mix(in srgb, var(--accent) 70%, transparent) 92%, transparent 92%);
+  padding: 0 .06em;
+}
+
+.hero {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, color-mix(in srgb, #fff 30%, transparent), transparent 60%),
+    linear-gradient(to bottom, var(--paper) 0%, var(--paper) 62%, var(--paper-2) 100%);
+}
+
+.link-call { border-bottom-color: color-mix(in srgb, var(--ink) 25%, transparent); }
+.hero-facts li { border-top-color: color-mix(in srgb, var(--ink) 16%, transparent); }
+.hero-facts li:last-child,
+.hero-facts li:nth-last-child(2) { border-bottom-color: color-mix(in srgb, var(--ink) 16%, transparent); }
+
+.site-footer .eyebrow { color: color-mix(in srgb, var(--paper) 65%, transparent); }
+.footer-lead { color: color-mix(in srgb, var(--paper) 78%, transparent); }
+.site-footer .btn-light { background: var(--accent); color: var(--ink); }
+.site-footer .btn-light:hover { background: color-mix(in srgb, var(--accent) 85%, #fff); }
+.site-footer .link-call { border-color: color-mix(in srgb, var(--paper) 30%, transparent); }
+.site-footer .link-call span { color: color-mix(in srgb, var(--paper) 65%, transparent); }
+.footer-meta { color: color-mix(in srgb, var(--paper) 72%, transparent); }
+.footer-bottom { border-top-color: color-mix(in srgb, var(--paper) 16%, transparent); color: color-mix(in srgb, var(--paper) 58%, transparent); }
+.footer-bottom a { color: color-mix(in srgb, var(--paper) 85%, transparent); border-bottom-color: color-mix(in srgb, var(--paper) 30%, transparent); }
+
+/* Each palette's own three colours by strength: lightest (background) in the hero,
+   the middle one (accent) in the About section and the logo, strongest (text) in the footer */
+.about { background: var(--accent); }
+.about-copy p, .about .eyebrow { color: var(--ink); }
+.brand-name { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.footer-meta .brand-name { color: var(--ink); }
