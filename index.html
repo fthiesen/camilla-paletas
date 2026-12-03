@@ -61,15 +61,18 @@
   // Ranked best to worst for a child psychotherapist whose audience is parents: calm + trustworthy first, warm second.
   // [name, bg, ink, accent, isNew, why]
   const P = [
-    ['Menta + Roxo', '#D9F0E3', '#3D1F6E', '#F27A5E', false, 'O roxo profundo passa autoridade e introspecção (é a cor da psicologia), a menta acalma e o coral traz o calor da infância sem gritar.'],
-    ['Lilás + Verde-floresta', '#E6DDF7', '#1F4A3A', '#F08A4B', false, 'Verde escuro é estabilidade e crescimento; o lilás suaviza e é sensível; o laranja é brincadeira na dose certa. Equilíbrio raro.'],
-    ['Lavanda + Petróleo', '#E8E4F6', '#0F4650', '#F08C6E', true, 'Petróleo é confiança clínica (próximo do azul de saúde) mas mais caloroso; lavanda e coral deixam acolhedor.'],
-    ['Creme-pêssego + Marinho', '#F8E8DA', '#1E2C55', '#7FAE8E', true, 'A mais "consultório de confiança": marinho é seriedade clássica, o fundo pêssego é quentinho e o verde-sálvia traz natureza.'],
-    ['Céu + Vinho', '#D6E7F7', '#6B1630', '#E3B23C', false, 'Vinho é maduro e elegante, o céu é tranquilo e a mostarda lembra lápis de cor. A mais madura e elegante do conjunto.'],
-    ['Pêssego + Petróleo', '#F9DCC8', '#0F4C4A', '#A78BDB', false, 'Quente e confiável, com um lilás delicado de apoio.'],
-    ['Verde-água + Vinho', '#DDEDEA', '#5E1A2E', '#E0A93B', true, 'Fresca e séria ao mesmo tempo: o vinho dá peso e o verde-água dá respiro.'],
-    ['Rosa-claro + Azul-marinho', '#F7DCDD', '#1C2E6B', '#E2533D', false, 'O marinho traz seriedade e o rosa suaviza; o tomate dá energia aos botões.'],
-    ['Sálvia + Ameixa', '#E2E8D4', '#4B1E4F', '#E8803F', false, 'Adulta e serena: a sálvia é natural e a ameixa, sofisticada.']
+    ['Lavanda + Verde-floresta', '#E8E4F6', '#1F4A3A', '#F08A4B', false, 'Verde escuro é estabilidade e crescimento; a lavanda suaviza e é sensível; o laranja é brincadeira na dose certa. Equilíbrio raro.'],
+    ['Lavanda + Petróleo', '#E8E4F6', '#0F4650', '#F08C6E', false, 'Petróleo é confiança clínica (próximo do azul de saúde) mas mais caloroso; lavanda e coral deixam acolhedor.'],
+    ['Céu + Vinho', '#D6E7F7', '#6B1630', '#E3B23C', false, 'A mais madura e elegante do conjunto.'],
+    ['Sálvia + Vinho', '#E2E8D4', '#6B1630', '#E3B23C', false, 'Vinho e mostarda sobre verde sálvia: elegante, orgânica e acolhedora.'],
+    ['Sálvia + Ameixa', '#E2E8D4', '#4B1E4F', '#E8803F', false, 'Adulta e serena: a sálvia é natural e a ameixa, sofisticada.'],
+    ['Lilás + Verde army', '#E7E0F2', '#3F4A26', '#E07A52', false, 'O verde army dá firmeza e um ar terroso; o lilás suaviza e o terracota aquece.'],
+    ['Marrom-claro + Verde army', '#E6D7C3', '#3F4A26', '#E07A52', false, 'Um marrom clarinho, cor de papel kraft, com verde army: terroso e aconchegante, com o terracota aquecendo.'],
+    ['Creme + Verde army', '#F4ECDD', '#3E4826', '#D9A441', false, 'Fundo creme com verde army: aconchegante e sólido, como madeira e folhas. A mostarda traz luz.'],
+    ['Lavanda + Vinho', '#E8E4F6', '#6B1630', '#E3B23C', false, 'Sugestão: a lavanda que você escolheu com o vinho e a mostarda da Céu + Vinho. Delicada e madura ao mesmo tempo.'],
+    ['Creme + Vinho', '#F4ECDD', '#6B1630', '#E3B23C', false, 'Versão em creme: o vinho e a mostarda sobre um fundo creme, quente e acolhedor.'],
+    ['Creme + Ameixa', '#F4ECDD', '#4B1E4F', '#E8803F', false, 'Sugestão: a ameixa sofisticada sobre o creme aconchegante, com laranja para dar alegria.'],
+    ['Marrom-claro + Petróleo', '#E6D7C3', '#0F4650', '#F08C6E', false, 'Sugestão: o marrom kraft terroso com o petróleo confiável e o coral acolhedor. Natural e seguro.']
   ];
   // WCAG relative luminance + contrast, to pick readable text on the accent colour
   const rl = (h) => { const n = parseInt(h.slice(1), 16);
