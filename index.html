@@ -41,7 +41,11 @@
     .credit { max-width: 1240px; margin: 0 auto; padding: 3rem 2rem 4rem; display: flex; align-items: center; gap: .8rem; color: #777; font-size: .85rem; }
     .rank { font-family: "Instrument Sans", sans-serif; font-weight: 600; font-size: .95rem; background: #222; color: #fff; border-radius: 999px; padding: .2rem .6rem; align-self: center; }
     .new { font-family: "Instrument Sans", sans-serif; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: #8A5A00; background: #F6E3B4; border-radius: 999px; padding: .2rem .55rem; align-self: center; }
-    .why { margin: -.4rem 0 1.2rem; color: #555; max-width: 48rem; line-height: 1.5; font-size: .95rem; }
+    .means { list-style: none; margin: -.3rem 0 1.3rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.8rem; font-size: .92rem; color: #555; }
+    .means li { display: flex; align-items: center; gap: .45rem; }
+    .means b { color: #222; font-weight: 600; }
+    .means .role { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: #999; }
+    .means .dot { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); flex: none; }
 
     .sw { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: .8rem; border-radius: 12px; overflow: hidden; }
     .sw div { height: 48px; display: flex; align-items: center; padding: 0 .9rem; font: .72rem ui-monospace, monospace; justify-content: space-between; }
@@ -53,26 +57,43 @@
   <header>
     <a class="agency" href="https://unity42.ca" target="_blank" rel="noopener"><img src="unity42.svg" alt="unity42" width="140"></a>
     <h1>Paletas de cores para a Camilla</h1>
-    <p>Combinações pensadas para o equilíbrio do trabalho dela: seriedade e confiança para os pais, acolhimento para as crianças. Cada uma mostra o logo nas três cores e os botões do site.</p>
+    <p>Combinações pensadas para equilibrar seriedade e confiança para os pais com acolhimento para as crianças. Cada uma mostra o significado das cores, o logo nas três cores e os botões do site.</p>
   </header>
   <main id="list"></main>
   <footer class="credit"><span>Proposta de identidade visual por</span> <a href="https://unity42.ca" target="_blank" rel="noopener"><img src="unity42.svg" alt="unity42" width="110"></a></footer>
   <script>
-  // Ranked best to worst for a child psychotherapist whose audience is parents: calm + trustworthy first, warm second.
-  // [name, bg, ink, accent, isNew, why]
+  // What each colour stands for
+  const MEANS = {
+    'Lavanda': 'sensibilidade, calma e acolhimento',
+    'Lilás': 'delicadeza, imaginação e empatia',
+    'Céu': 'tranquilidade, leveza e abertura',
+    'Sálvia': 'natureza, serenidade e equilíbrio',
+    'Creme': 'conforto, suavidade e acolhimento',
+    'Marrom-claro': 'aconchego, simplicidade e segurança',
+    'Verde-floresta': 'estabilidade, crescimento e confiança',
+    'Petróleo': 'confiança, equilíbrio e profundidade',
+    'Vinho': 'maturidade, profundidade e cuidado',
+    'Ameixa': 'introspecção, sabedoria e sofisticação',
+    'Verde army': 'solidez, segurança e conexão com a terra',
+    'Laranja': 'alegria, energia e brincadeira',
+    'Coral': 'calor humano, afeto e proximidade',
+    'Mostarda': 'criatividade, otimismo e curiosidade',
+    'Terracota': 'aconchego, calor e acolhimento'
+  };
+  // [name, background, text, accent, [background name, text name, accent name]]
   const P = [
-    ['Lavanda + Verde-floresta', '#E8E4F6', '#1F4A3A', '#F08A4B', false, 'Verde escuro é estabilidade e crescimento; a lavanda suaviza e é sensível; o laranja é brincadeira na dose certa. Equilíbrio raro.'],
-    ['Lavanda + Petróleo', '#E8E4F6', '#0F4650', '#F08C6E', false, 'Petróleo é confiança clínica (próximo do azul de saúde) mas mais caloroso; lavanda e coral deixam acolhedor.'],
-    ['Céu + Vinho', '#D6E7F7', '#6B1630', '#E3B23C', false, 'A mais madura e elegante do conjunto.'],
-    ['Sálvia + Vinho', '#E2E8D4', '#6B1630', '#E3B23C', false, 'Vinho e mostarda sobre verde sálvia: elegante, orgânica e acolhedora.'],
-    ['Sálvia + Ameixa', '#E2E8D4', '#4B1E4F', '#E8803F', false, 'Adulta e serena: a sálvia é natural e a ameixa, sofisticada.'],
-    ['Lilás + Verde army', '#E7E0F2', '#3F4A26', '#E07A52', false, 'O verde army dá firmeza e um ar terroso; o lilás suaviza e o terracota aquece.'],
-    ['Marrom-claro + Verde army', '#E6D7C3', '#3F4A26', '#E07A52', false, 'Um marrom clarinho, cor de papel kraft, com verde army: terroso e aconchegante, com o terracota aquecendo.'],
-    ['Creme + Verde army', '#F4ECDD', '#3E4826', '#D9A441', false, 'Fundo creme com verde army: aconchegante e sólido, como madeira e folhas. A mostarda traz luz.'],
-    ['Lavanda + Vinho', '#E8E4F6', '#6B1630', '#E3B23C', false, 'Sugestão: a lavanda que você escolheu com o vinho e a mostarda da Céu + Vinho. Delicada e madura ao mesmo tempo.'],
-    ['Creme + Vinho', '#F4ECDD', '#6B1630', '#E3B23C', false, 'Versão em creme: o vinho e a mostarda sobre um fundo creme, quente e acolhedor.'],
-    ['Creme + Ameixa', '#F4ECDD', '#4B1E4F', '#E8803F', false, 'Sugestão: a ameixa sofisticada sobre o creme aconchegante, com laranja para dar alegria.'],
-    ['Marrom-claro + Petróleo', '#E6D7C3', '#0F4650', '#F08C6E', false, 'Sugestão: o marrom kraft terroso com o petróleo confiável e o coral acolhedor. Natural e seguro.']
+    ['Lavanda + Verde-floresta', '#E8E4F6', '#1F4A3A', '#F08A4B', ['Lavanda', 'Verde-floresta', 'Laranja']],
+    ['Lavanda + Petróleo', '#E8E4F6', '#0F4650', '#F08C6E', ['Lavanda', 'Petróleo', 'Coral']],
+    ['Céu + Vinho', '#D6E7F7', '#6B1630', '#E3B23C', ['Céu', 'Vinho', 'Mostarda']],
+    ['Sálvia + Vinho', '#E2E8D4', '#6B1630', '#E3B23C', ['Sálvia', 'Vinho', 'Mostarda']],
+    ['Sálvia + Ameixa', '#E2E8D4', '#4B1E4F', '#E8803F', ['Sálvia', 'Ameixa', 'Laranja']],
+    ['Lilás + Verde army', '#E7E0F2', '#3F4A26', '#E07A52', ['Lilás', 'Verde army', 'Terracota']],
+    ['Marrom-claro + Verde army', '#E6D7C3', '#3F4A26', '#E07A52', ['Marrom-claro', 'Verde army', 'Terracota']],
+    ['Creme + Verde army', '#F4ECDD', '#3E4826', '#D9A441', ['Creme', 'Verde army', 'Mostarda']],
+    ['Lavanda + Vinho', '#E8E4F6', '#6B1630', '#E3B23C', ['Lavanda', 'Vinho', 'Mostarda']],
+    ['Creme + Vinho', '#F4ECDD', '#6B1630', '#E3B23C', ['Creme', 'Vinho', 'Mostarda']],
+    ['Creme + Ameixa', '#F4ECDD', '#4B1E4F', '#E8803F', ['Creme', 'Ameixa', 'Laranja']],
+    ['Marrom-claro + Petróleo', '#E6D7C3', '#0F4650', '#F08C6E', ['Marrom-claro', 'Petróleo', 'Coral']]
   ];
   // WCAG relative luminance + contrast, to pick readable text on the accent colour
   const rl = (h) => { const n = parseInt(h.slice(1), 16);
@@ -82,11 +103,11 @@
   const onColor = (c, ink, bg) => (cr(c, ink) >= cr(c, '#FFFFFF') ? ink : '#FFFFFF');
   const logo = (size) => `<span class="logo ${size}"><span>Camilla</span><span>Rangel</span><span>Moreira</span></span>`;
 
-  document.getElementById('list').innerHTML = P.map(([name, bg, ink, acc, isNew, why], i) => {
+  document.getElementById('list').innerHTML = P.map(([name, bg, ink, acc, names], i) => {
     const onAcc = onColor(acc, ink, bg);
     return `<section class="pal">
       <h2><span class="rank">#${i + 1}</span> ${name}<small>contraste texto/fundo ${cr(ink, bg).toFixed(1)}:1</small></h2>
-      <p class="why">${why}</p>
+      <ul class="means">${[bg, ink, acc].map((c, k) => `<li><span class="dot" style="background:${c}"></span><b>${names[k]}</b> <span class="role">${['fundo', 'texto', 'destaque'][k]}</span>: ${MEANS[names[k]]}</li>`).join('')}</ul>
       <div class="logos">
         <div class="panel" style="background:${bg};color:${ink}">${logo('l')}<span class="tag">${bg}</span></div>
         <div class="panel" style="background:${ink};color:${bg}">${logo('m')}<span class="tag">${ink}</span></div>
