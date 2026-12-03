@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paletas: Camilla Rangel Moreira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #F2F1EE; color: #222; font-family: "Instrument Sans", system-ui, sans-serif; }
+    header { max-width: 1240px; margin: 0 auto; padding: 3rem 2rem 1rem; }
+    header h1 { font-family: Fraunces, serif; font-weight: 350; font-size: 2.2rem; margin: 0 0 .4rem; }
+    header p { margin: 0; color: #555; max-width: 46rem; line-height: 1.55; }
+
+    .pal { max-width: 1240px; margin: 0 auto; padding: 3.5rem 2rem; border-bottom: 1px solid #DCDAD4; }
+    .pal h2 { margin: 0 0 1.2rem; font-family: Fraunces, serif; font-weight: 400; font-size: 1.6rem; display: flex; gap: .7rem; align-items: baseline; }
+    .pal h2 small { font-family: "Instrument Sans", sans-serif; font-size: .8rem; color: #777; font-weight: 400; }
+
+    .logos { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: .8rem; }
+    .panel { border-radius: 12px; min-height: 250px; display: flex; align-items: center; justify-content: center; position: relative; }
+    .panel .tag { position: absolute; left: .9rem; bottom: .7rem; font: .62rem ui-monospace, monospace; opacity: .7; }
+    .logo {
+      display: inline-flex; flex-direction: column;
+      font-family: Fraunces, serif; font-weight: 450; font-variation-settings: "opsz" 72;
+      line-height: .98; letter-spacing: -.01em;
+      border: 1px solid currentColor; padding: .5em .6em .58em;
+    }
+    .logo.l { font-size: 2.3rem; } .logo.m { font-size: 1.6rem; }
+
+    .ui { margin-top: .8rem; border-radius: 12px; padding: 1.6rem 1.8rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .95rem 1.5rem; border-radius: 999px; font-weight: 500; font-size: .95rem; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: transform .15s, filter .15s; }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn.sm { padding: .6rem 1.05rem; font-size: .82rem; }
+    .link { font-weight: 500; text-decoration: none; border-bottom: 1.5px solid currentColor; padding-bottom: 2px; }
+    .chip { font-size: .78rem; padding: .35rem .7rem; border-radius: 999px; }
+    .sep { flex: 1; }
+    .agency { display: inline-block; margin-bottom: 2.2rem; }
+    .agency img, .credit img { display: block; height: auto; }
+    .credit { max-width: 1240px; margin: 0 auto; padding: 3rem 2rem 4rem; display: flex; align-items: center; gap: .8rem; color: #777; font-size: .85rem; }
+    .rank { font-family: "Instrument Sans", sans-serif; font-weight: 600; font-size: .95rem; background: #222; color: #fff; border-radius: 999px; padding: .2rem .6rem; align-self: center; }
+    .new { font-family: "Instrument Sans", sans-serif; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: #8A5A00; background: #F6E3B4; border-radius: 999px; padding: .2rem .55rem; align-self: center; }
+    .why { margin: -.4rem 0 1.2rem; color: #555; max-width: 48rem; line-height: 1.5; font-size: .95rem; }
+
+    .sw { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: .8rem; border-radius: 12px; overflow: hidden; }
+    .sw div { height: 48px; display: flex; align-items: center; padding: 0 .9rem; font: .72rem ui-monospace, monospace; justify-content: space-between; }
+
+    @media (max-width: 860px) { .logos { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="agency" href="https://unity42.ca" target="_blank" rel="noopener"><img src="unity42.svg" alt="unity42" width="140"></a>
+    <h1>Paletas de cores para a Camilla</h1>
+    <p>Combinações pensadas para o equilíbrio do trabalho dela: seriedade e confiança para os pais, acolhimento para as crianças. Cada uma mostra o logo nas três cores e os botões do site.</p>
+  </header>
+  <main id="list"></main>
+  <footer class="credit"><span>Proposta de identidade visual por</span> <a href="https://unity42.ca" target="_blank" rel="noopener"><img src="unity42.svg" alt="unity42" width="110"></a></footer>
+  <script>
+  // Ranked best to worst for a child psychotherapist whose audience is parents: calm + trustworthy first, warm second.
+  // [name, bg, ink, accent, isNew, why]
+  const P = [
+    ['Menta + Roxo', '#D9F0E3', '#3D1F6E', '#F27A5E', false, 'O roxo profundo passa autoridade e introspecção (é a cor da psicologia), a menta acalma e o coral traz o calor da infância sem gritar.'],
+    ['Lilás + Verde-floresta', '#E6DDF7', '#1F4A3A', '#F08A4B', false, 'Verde escuro é estabilidade e crescimento; o lilás suaviza e é sensível; o laranja é brincadeira na dose certa. Equilíbrio raro.'],
+    ['Lavanda + Petróleo', '#E8E4F6', '#0F4650', '#F08C6E', true, 'Petróleo é confiança clínica (próximo do azul de saúde) mas mais caloroso; lavanda e coral deixam acolhedor.'],
+    ['Creme-pêssego + Marinho', '#F8E8DA', '#1E2C55', '#7FAE8E', true, 'A mais "consultório de confiança": marinho é seriedade clássica, o fundo pêssego é quentinho e o verde-sálvia traz natureza.'],
+    ['Céu + Vinho', '#D6E7F7', '#6B1630', '#E3B23C', false, 'Vinho é maduro e elegante, o céu é tranquilo e a mostarda lembra lápis de cor. A mais madura e elegante do conjunto.'],
+    ['Pêssego + Petróleo', '#F9DCC8', '#0F4C4A', '#A78BDB', false, 'Quente e confiável, com um lilás delicado de apoio.'],
+    ['Verde-água + Vinho', '#DDEDEA', '#5E1A2E', '#E0A93B', true, 'Fresca e séria ao mesmo tempo: o vinho dá peso e o verde-água dá respiro.'],
+    ['Rosa-claro + Azul-marinho', '#F7DCDD', '#1C2E6B', '#E2533D', false, 'O marinho traz seriedade e o rosa suaviza; o tomate dá energia aos botões.'],
+    ['Sálvia + Ameixa', '#E2E8D4', '#4B1E4F', '#E8803F', false, 'Adulta e serena: a sálvia é natural e a ameixa, sofisticada.'],
+    ['Areia + Petróleo + Sol', '#F5E9DF', '#163A4A', '#F2B544', true, 'Segura e simpática, com o amarelo como ponto de luz.'],
+    ['Manteiga + Cobalto', '#F6EBB5', '#1F3FA8', '#F2A0B6', false, 'Alegre e moderna, com o cobalto firme sobre um fundo ensolarado.'],
+    ['Areia + Índigo elétrico', '#F2E6D6', '#2A2BB0', '#F39AC0', false, 'Contemporânea e cheia de energia, com o índigo como protagonista.']
+  ];
+  // WCAG relative luminance + contrast, to pick readable text on the accent colour
+  const rl = (h) => { const n = parseInt(h.slice(1), 16);
+    return [n >> 16, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; })
+      .reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0); };
+  const cr = (a, b) => { const x = rl(a), y = rl(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  const onColor = (c, ink, bg) => (cr(c, ink) >= cr(c, '#FFFFFF') ? ink : '#FFFFFF');
+  const logo = (size) => `<span class="logo ${size}"><span>Camilla</span><span>Rangel</span><span>Moreira</span></span>`;
+
+  document.getElementById('list').innerHTML = P.map(([name, bg, ink, acc, isNew, why], i) => {
+    const onAcc = onColor(acc, ink, bg);
+    return `<section class="pal">
+      <h2><span class="rank">#${i + 1}</span> ${name}<small>contraste texto/fundo ${cr(ink, bg).toFixed(1)}:1</small></h2>
+      <p class="why">${why}</p>
+      <div class="logos">
+        <div class="panel" style="background:${bg};color:${ink}">${logo('l')}<span class="tag">${bg}</span></div>
+        <div class="panel" style="background:${ink};color:${bg}">${logo('m')}<span class="tag">${ink}</span></div>
+        <div class="panel" style="background:${acc};color:${onAcc}">${logo('m')}<span class="tag">${acc}</span></div>
+      </div>
+      <div class="ui" style="background:${bg};color:${ink}">
+        <a class="btn" style="background:${ink};color:${bg}">Book a free consultation</a>
+        <a class="btn" style="background:${acc};color:${onAcc}">Call (365) 389-3916</a>
+        <a class="btn" style="border-color:${ink};color:${ink}">How play therapy works</a>
+        <a class="link" style="color:${ink}">Read more →</a>
+        <span class="sep"></span>
+        <span class="chip" style="background:${ink};color:${bg}">Play Therapy</span>
+        <span class="chip" style="border:1px solid ${ink}">CBT</span>
+      </div>
+      <div class="ui" style="background:${ink};color:${bg}">
+        <a class="btn" style="background:${bg};color:${ink}">Book a free consultation</a>
+        <a class="btn" style="background:${acc};color:${onAcc}">Call (365) 389-3916</a>
+        <a class="btn" style="border-color:${bg};color:${bg}">How play therapy works</a>
+        <a class="link" style="color:${bg}">Read more →</a>
+      </div>
+    </section>`;
+  }).join('');
+  </script>
+</body>
+</html>
